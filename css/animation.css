@@ -1,0 +1,38 @@
+.reveal {
+        opacity:0;
+        transform:translateY(22px);
+        transition:opacity .75s var(--ease),transform .75s var(--ease);
+}
+.reveal.is-visible {
+        opacity:1;
+        transform:translateY(0);
+}
+.hero .reveal {
+        transition-delay:.08s;
+}
+.hero-image {
+        animation:hero-drift 18s ease-in-out infinite alternate;
+}
+@keyframes hero-drift {
+    from {
+            transform:scale(1.02);
+    }
+    to {
+            transform:scale(1.08);
+    }
+}
+.page-loader.done {
+        pointer-events:none;
+}
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+            scroll-behavior:auto!important;
+            animation-duration:.01ms!important;
+            animation-iteration-count:1!important;
+            transition-duration:.01ms!important;
+    }
+    .reveal {
+            opacity:1;
+            transform:none;
+    }
+}
